@@ -7,7 +7,7 @@ decisions; `docs/TDD.md` explains the code; `docs/CODE_REVIEW.md` lists known is
 ## Guardrails
 
 - **This repo is public, and merging into `main` deploys** (Cloudflare Workers Builds). Open a PR; only Pp says
-  merge.
+  merge. A pushed branch may get a preview build. Never run `wrangler deploy` yourself.
 - **A clinical threshold, definition or recommendation changes only with Pp's yes.** Change `docs/SRS.md` first,
   then the code and its tests. Never adjust a number to make a test pass.
 - **The page stores and sends nothing.** No login, analytics, cookies or `localStorage`, and no network call
@@ -20,8 +20,8 @@ decisions; `docs/TDD.md` explains the code; `docs/CODE_REVIEW.md` lists known is
 | Folder | Holds |
 |---|---|
 | `src/data/` | constants, Kaiser coefficients, questions, Thai and note text |
-| `src/logic/` | every clinical rule, as pure functions; the only place a clinical number is compared |
-| `src/flow/` | question order, answers in memory |
+| `src/logic/` | the clinical rules, as pure functions; the only place a clinical number is compared |
+| `src/flow/` | question order, answers in memory; one antibiotic-class rule still sits here (N8 in `docs/CODE_REVIEW.md`) |
 | `src/ui/` | drawing and taps; no clinical decision |
 
 ## Checks that make a change done
